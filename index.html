@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veno</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f0f0f;color:#fff}
+header{background:#111;padding:15px;text-align:center;font-size:26px;font-weight:bold;border-bottom:2px solid #ff0050}
+header span{color:#ff0050}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:10px}
+.story{text-align:center;font-size:12px}
+.story div{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff0050,#ffaa00);display:flex;align-items:center;justify-content:center;font-size:25px;border:3px solid #fff}
+.post{background:#1a1a1a;margin:10px;border-radius:15px;overflow:hidden}
+.post img{width:100%}
+.post-info{padding:12px}
+.post-info h3{margin:0}
+.post-info p{color:#ccc}
+button{background:#ff0050;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-right:5px}
+input{width:90%;padding:12px;border-radius:20px;border:none;margin:10px}
+#newPost{background:#1a1a1a;padding:15px;margin:10px;border-radius:15px}
+</style>
+</head>
+<body>
+<header>Veno<span>🔥</span></header>
+
+<div class="stories">
+<div class="story"><div>🔥</div>You</div>
+<div class="story"><div>😎</div>Roland</div>
+<div class="story"><div>🎬</div>Anime</div>
+<div class="story"><div>🎮</div>Games</div>
+<div class="story"><div>🎵</div>Music</div>
+</div>
+
+<div id="newPost">
+<h3>What's happening? 👀</h3>
+<input id="postText" placeholder="Write something for Veno...">
+<br><button onclick="addPost()">Post to Veno</button>
+</div>
+
+<div id="feed">
+<div class="post">
+<img src="https://picsum.photos/500/300?random=1">
+<div class="post-info"><h3>@roland 🔥</h3><p>Welcome to Veno! First post! This app go blow! 🚀</p><button onclick="like(this)">❤️ Like (0)</button><button>💬 Comment</button></div>
+</div>
+
+<div class="post">
+<img src="https://picsum.photos/500/300?random=2">
+<div class="post-info"><h3>@anime_fan</h3><p>Anime Runner game don drop soon on Veno! Who ready? 🎮</p><button onclick="like(this)">❤️ Like (0)</button><button>💬 Comment</button></div>
+</div>
+</div>
+
+<script>
+function like(btn){
+let n = parseInt(btn.innerText.match(/\d+/)[0]) + 1;
+btn.innerText = "❤️ Like ("+n+")";
+}
+function addPost(){
+let t = document.getElementById('postText').value;
+if(!t) return alert("Write something first!");
+let feed = document.getElementById('feed');
+let div = document.createElement('div');
+div.className='post';
+div.innerHTML = '<div class="post-info"><h3>@you ✨</h3><p>'+t+'</p><button onclick="like(this)">❤️ Like (0)</button><button>💬 Comment</button></div>';
+feed.prepend(div);
+document.getElementById('postText').value='';
+}
+</script>
+</body>
+</html>
